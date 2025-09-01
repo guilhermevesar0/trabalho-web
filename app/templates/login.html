@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6 text-center">
+        <div class="card p-4">
+            <h1 class="mb-4">Bem-vindo ao Samba Ri</h1>
+            <p>Faça login com sua conta do Last.fm para receber recomendações de músicas personalizadas.</p>
+            <a href="{{ url_for('auth.lastfm_login') }}" class="btn btn-danger btn-lg">
+                <i class="bi bi-lastfm"></i> Login com Last.fm
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

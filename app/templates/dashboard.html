@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Seu Dashboard{% endblock %}
+
+{% block content %}
+<div class="p-5 mb-4 bg-light rounded-3">
+    <div class="container-fluid py-5">
+        <h1 class="display-5 fw-bold">Olá, {{ user.username | e }}!</h1>
+        <p class="col-md-8 fs-4">Aqui estão algumas recomendações de artistas baseadas no seu gosto musical.</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <h2>Artistas que você pode gostar:</h2>
+        {% if recommendations %}
+            <ul class="list-group">
+                {% for artist in recommendations %}
+                    <li class="list-group-item">{{ artist | e }}</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <div class="alert alert-warning" role="alert">
+                Não foi possível gerar recomendações no momento. Tente novamente mais tarde.
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
